@@ -5,30 +5,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Datos bancarios | DAREX</title>
-  
-<div class="encabezado-empresa">
-  <img src="LOGOTIPO_DAREX_SF.png" alt="Logotipo de la empresa" class="logo-empresa">
-  <h1>NOMBRE DE LA EMPRESA</h1>
-</div>
-  
-.encabezado-empresa {
-  text-align: center;
-  margin-bottom: 25px;
-}
-
-.logo-empresa {
-  display: block;
-  width: 120px;
-  height: 120px;
-  object-fit: contain;
-  margin: 0 auto 12px;
-}
-
-.encabezado-empresa h1 {
-  margin: 0;
-  font-size: 25px;
-  font-weight: bold;
-}
 
 <style>
 * {
@@ -43,9 +19,32 @@ body {
   color: #202b38;
 }
 
+/* LOGOTIPO Y NOMBRE DE LA EMPRESA */
+.encabezado-empresa {
+  text-align: center;
+  margin: 0 auto 22px;
+  max-width: 430px;
+}
+
+.logo-empresa {
+  display: block;
+  width: 125px;
+  height: 125px;
+  object-fit: contain;
+  margin: 0 auto 10px;
+}
+
+.encabezado-empresa h1 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: bold;
+  color: #172d45;
+}
+
+/* TARJETA BANCARIA */
 .contenedor {
   max-width: 430px;
-  margin: 20px auto;
+  margin: 0 auto 20px;
   background: white;
   border-radius: 20px;
   overflow: hidden;
@@ -151,11 +150,42 @@ h2 {
   color: #7b8794;
   font-size: 11px;
 }
+
+/* AJUSTES PARA CELULARES */
+@media (max-width: 480px) {
+  body {
+    padding: 15px;
+  }
+
+  .logo-empresa {
+    width: 110px;
+    height: 110px;
+  }
+
+  .encabezado-empresa h1 {
+    font-size: 22px;
+  }
+
+  .contenido {
+    padding: 20px;
+  }
+}
 </style>
 </head>
 
 <body>
 
+<!-- LOGOTIPO Y NOMBRE DE LA EMPRESA -->
+<div class="encabezado-empresa">
+  <img
+    src="LOGOTIPO_DAREX_SF.png"
+    alt="Logotipo de la empresa"
+    class="logo-empresa"
+  >
+  <h1>NOMBRE DE LA EMPRESA</h1>
+</div>
+
+<!-- TARJETA DE DATOS BANCARIOS -->
 <div class="contenedor">
 
   <header class="encabezado">
@@ -250,3 +280,20 @@ async function copiar(id) {
 
 </body>
 </html>
+
+
+ 
+ 
+ 
+
+
+  
+
+ 
+  
+
+    
+   
+  
+  
+  
