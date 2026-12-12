@@ -1,0 +1,228 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Datos bancarios | DAREX</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  background: #f2f4f7;
+  color: #202b38;
+}
+
+.contenedor {
+  max-width: 430px;
+  margin: 20px auto;
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 5px 22px #00000012;
+}
+
+.encabezado {
+  background: #172d45;
+  color: white;
+  text-align: center;
+  padding: 28px 15px;
+}
+
+.logo {
+  font-size: 36px;
+  font-weight: 900;
+  letter-spacing: 4px;
+}
+
+.subtitulo {
+  color: #f3a64b;
+  font-size: 12px;
+  margin-top: 8px;
+  letter-spacing: 2px;
+}
+
+.contenido {
+  padding: 24px;
+}
+
+h2 {
+  text-align: center;
+  font-size: 22px;
+  margin-top: 0;
+}
+
+.descripcion {
+  text-align: center;
+  color: #687585;
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+.dato {
+  background: #f4f6f8;
+  border-radius: 12px;
+  padding: 15px;
+  margin-bottom: 15px;
+}
+
+.etiqueta {
+  color: #64748b;
+  font-size: 11px;
+  font-weight: bold;
+  margin-bottom: 9px;
+}
+
+.valor {
+  font-size: 17px;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+.boton {
+  display: block;
+  width: 100%;
+  padding: 13px;
+  margin-top: 13px;
+  border: none;
+  border-radius: 9px;
+  background: #176b48;
+  color: white;
+  font-weight: bold;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.boton:active {
+  opacity: .8;
+}
+
+.aviso {
+  text-align: center;
+  color: #687585;
+  font-size: 12px;
+  line-height: 1.5;
+  margin-top: 24px;
+}
+
+#mensaje {
+  text-align: center;
+  color: #176b48;
+  font-size: 13px;
+  font-weight: bold;
+  min-height: 20px;
+  margin-top: 12px;
+}
+
+.pie {
+  text-align: center;
+  padding: 15px;
+  background: #f4f6f8;
+  color: #7b8794;
+  font-size: 11px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+  <header class="encabezado">
+    <div class="logo">DAREX</div>
+    <div class="subtitulo">TRANSFERENCIAS BANCARIAS</div>
+  </header>
+
+  <main class="contenido">
+
+    <h2>Datos para tu transferencia</h2>
+
+    <p class="descripcion">
+      Consulta y copia los datos bancarios del titular.
+    </p>
+
+    <section class="dato">
+      <div class="etiqueta">NOMBRE DEL TITULAR</div>
+      <div class="valor" id="titular">ESCRIBE AQUÍ EL NOMBRE</div>
+      <button class="boton" onclick="copiar('titular')">
+        COPIAR NOMBRE
+      </button>
+    </section>
+
+    <section class="dato">
+      <div class="etiqueta">INSTITUCIÓN BANCARIA</div>
+      <div class="valor" id="banco">ESCRIBE AQUÍ EL BANCO</div>
+    </section>
+
+    <section class="dato">
+      <div class="etiqueta">CLABE INTERBANCARIA</div>
+      <div class="valor" id="clabe">000000000000000000</div>
+      <button class="boton" onclick="copiar('clabe')">
+        COPIAR CLABE
+      </button>
+    </section>
+
+    <section class="dato">
+      <div class="etiqueta">NÚMERO DE CUENTA</div>
+      <div class="valor" id="cuenta">0000000000</div>
+      <button class="boton" onclick="copiar('cuenta')">
+        COPIAR NÚMERO DE CUENTA
+      </button>
+    </section>
+
+    <div id="mensaje" aria-live="polite"></div>
+
+    <p class="aviso">
+      Antes de realizar tu transferencia,
+      verifica que el nombre del beneficiario
+      sea correcto.
+    </p>
+
+  </main>
+
+  <footer class="pie">
+    Página de consulta bancaria
+  </footer>
+
+</div>
+
+<script>
+async function copiar(id) {
+  const texto = document.getElementById(id).textContent.trim();
+  const mensaje = document.getElementById("mensaje");
+
+  if (!texto || texto.startsWith("ESCRIBE") ||
+      texto.startsWith("000000")) {
+    mensaje.textContent = "Primero configura los datos bancarios.";
+    return;
+  }
+
+  try {
+    await navigator.clipboard.writeText(texto);
+    mensaje.textContent = "¡Dato copiado correctamente!";
+  } catch (error) {
+    const campo = document.createElement("textarea");
+    campo.value = texto;
+    campo.style.position = "fixed";
+    campo.style.opacity = "0";
+    document.body.appendChild(campo);
+    campo.select();
+
+    const resultado = document.execCommand("copy");
+    campo.remove();
+
+    mensaje.textContent = resultado
+      ? "¡Dato copiado correctamente!"
+      : "Selecciona y copia el dato manualmente.";
+  }
+}
+</script>
+
+</body>
+</html>
