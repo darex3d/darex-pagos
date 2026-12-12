@@ -19,32 +19,9 @@ body {
   color: #202b38;
 }
 
-/* LOGOTIPO Y NOMBRE DE LA EMPRESA */
-.encabezado-empresa {
-  text-align: center;
-  margin: 0 auto 22px;
-  max-width: 430px;
-}
-
-.logo-empresa {
-  display: block;
-  width: 125px;
-  height: 125px;
-  object-fit: contain;
-  margin: 0 auto 10px;
-}
-
-.encabezado-empresa h1 {
-  margin: 0;
-  font-size: 24px;
-  font-weight: bold;
-  color: #172d45;
-}
-
-/* TARJETA BANCARIA */
 .contenedor {
   max-width: 430px;
-  margin: 0 auto 20px;
+  margin: 20px auto;
   background: white;
   border-radius: 20px;
   overflow: hidden;
@@ -55,19 +32,29 @@ body {
   background: #172d45;
   color: white;
   text-align: center;
-  padding: 28px 15px;
+  padding: 25px 15px;
 }
 
 .logo {
   font-size: 36px;
   font-weight: 900;
   letter-spacing: 4px;
+  margin-bottom: 12px;
+}
+
+/* LOGOTIPO DEBAJO DE DAREX */
+.logo-empresa {
+  display: block;
+  width: 100px;
+  height: 75px;
+  object-fit: contain;
+  margin: 0 auto 12px;
 }
 
 .subtitulo {
   color: #f3a64b;
   font-size: 12px;
-  margin-top: 8px;
+  margin-top: 5px;
   letter-spacing: 2px;
 }
 
@@ -151,19 +138,9 @@ h2 {
   font-size: 11px;
 }
 
-/* AJUSTES PARA CELULARES */
 @media (max-width: 480px) {
   body {
     padding: 15px;
-  }
-
-  .logo-empresa {
-    width: 110px;
-    height: 110px;
-  }
-
-  .encabezado-empresa h1 {
-    font-size: 22px;
   }
 
   .contenido {
@@ -175,22 +152,22 @@ h2 {
 
 <body>
 
-<!-- LOGOTIPO Y NOMBRE DE LA EMPRESA -->
-<div class="encabezado-empresa">
-  <img
-    src="LOGOTIPO_DAREX_SF.png"
-    alt="Logotipo de la empresa"
-    class="logo-empresa"
-  >
- 
-</div>
-
-<!-- TARJETA DE DATOS BANCARIOS -->
 <div class="contenedor">
 
   <header class="encabezado">
+
     <div class="logo">DAREX</div>
-    <div class="subtitulo">TRANSFERENCIAS BANCARIAS</div>
+
+    <img
+      src="LOGOTIPO_DAREX_SF.png"
+      alt="Logotipo de la empresa"
+      class="logo-empresa"
+    >
+
+    <div class="subtitulo">
+      TRANSFERENCIAS BANCARIAS
+    </div>
+
   </header>
 
   <main class="contenido">
@@ -280,6 +257,7 @@ async function copiar(id) {
 
 </body>
 </html>
+
 
 
  
